@@ -71,24 +71,49 @@ characters[charIndex].classList.remove("correct", "incorrect");
       charIndex++;
     }
 
-function getAccuracy() {
-  var typed = inputBox.value;
-  var correct = 0;
- 
-  for (var i = 0; i < typed.length; i++) {
-    if (typed[i] === currentSentence[i]) {
-      correct = correct + 1;
+    let timePassed = maxTime - timeLeft;
+    let wpm = Math.round(((charIndex - mistakes) / 5 / timePassed) * 60);
+
+    if (wpm < 0 || !wpm || wpm === Infinity) {
+      wpm = 0;
     }
+
+    mistakeTag.innerText = mistakes;
+    wpmTag.innerText = wpm;
+    cpmTag.innerText = charIndex - mistakes; // cpm does not count mistakes
+  } else {
+    // finished or time is over
+    inpField.value = "";
+    clearInterval(timer);
   }
-
-if (typed.length === 0) {
-    return 100;
 }
 
-return Math.round((correct / typed.length) * 100);
+function initTimer(){
+  if (timeLeft > 0) {
+    timeLeft--;
+    timeTag.innerText = timeLeft;
+  } else {
+    clearInterval(timer);
+  }
 }
 
+function resetGame() {
+  randomParagraph();
+  inpField.value = "";
+  clearInterval(timer);
 
+  timeLeft = maxTime;
+  charIndex = 0;
+  mistakes = 0;
+  isTyping = false;
 
+  timeTag.innerText = timeLeft;
+  mistakeTag.innerText = 0;
+  wpmTag.innerText = 0;
+  cpmTag.innerText = 0;
+}
 
+randomParagraph();
+inpField.addEventListener("input", initTyping);
+tryAgainBtn.addEventListener("click", resetGame);
 

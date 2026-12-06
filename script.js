@@ -1,3 +1,4 @@
+const scene = document.querySelector(".scene");
 const typingText = document.querySelector(".typing-text p");
 const inpField = document.querySelector(".input-field");
 const timeTag = document.querySelector(".time span b");
@@ -5,6 +6,9 @@ const mistakeTag = document.querySelector(".mistake span");
 const wpmTag = document.querySelector(".wpm span");
 const cpmTag = document.querySelector(".cpm span");
 const tryAgainBtn = document.querySelector("button");
+const message = document.querySelector(".message");
+
+const TRACK_LENGTH = 3000; // how far the background moves in total (px)
 
 let timer;
 let maxTime = 60;
@@ -38,6 +42,8 @@ function initTyping() {
 
   if (charIndex < characters.length - 1 && timeLeft > 0) {
 
+
+    // this starts timer on first key press
     if (!isTyping) {
       timer = setInterval(initTimer, 1000);
       isTyping = true;
@@ -51,6 +57,8 @@ function initTyping() {
         if (characters[charIndex].classList.contains("incorrect")) {
           mistakes--;
         }
+
+        
 
 function newSentence() {
   var number = Math.floor(Math.random() * sentences.length);
@@ -111,6 +119,9 @@ function resetGame() {
   mistakeTag.innerText = 0;
   wpmTag.innerText = 0;
   cpmTag.innerText = 0;
+  message.innerText = "";
+  scene.style.backgroundPositionX = "0px";
+  inpField.focus();
 }
 
 randomParagraph();

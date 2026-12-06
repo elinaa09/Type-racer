@@ -52,7 +52,7 @@ h1{
   background-repeat: repeat-x;
   background-size: auto 100%;
   background-position-x: 0px;
-  transition: background-position 0.2s linear;
+  transiion: background-position 0.2s linear;
 }
 
 .car {
@@ -68,7 +68,7 @@ h1{
 }
 
 .typing-text span.incorrect {
-  color: #f44336;
+  color: #6d1f19;
   background: #ffc0cb;
   border-radius: 4px;
 }
@@ -77,5 +77,16 @@ h1{
   border-left: 1px solid #000;
   animation: blink 0.7s infinite;
 }
+
+.content{
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 12px;
+  padding: 12px 0;
+  border-top: 1px solid #bfbfbf;
+}
+
+
 
 

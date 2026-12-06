@@ -28,13 +28,8 @@ function randomParagraph() {
 
    typingText.querySelectorAll("span")[0].classList.add("active");
 
-   document.addEventListener("keydown", function () {
-     inpField.focus();
-  });
-  typingText.addEventListener("click", function () {
-    inpField.focus();
-  });
-}
+  };
+
 
 function initTyping() {
   const characters = typingText.querySelectorAll("span");
@@ -43,20 +38,6 @@ function initTyping() {
   if (charIndex < characters.length - 1 && timeLeft > 0) {
 
 
-    // this starts timer on first key press
-    if (!isTyping) {
-      timer = setInterval(initTimer, 1000);
-      isTyping = true;
-    }
-
-     if (typedChar == null) {
-      // user pressed Backspace
-      if (charIndex > 0) {
-        charIndex--;
-        // if the letter was wrong, take one mistake away
-        if (characters[charIndex].classList.contains("incorrect")) {
-          mistakes--;
-        }
 
         
 
@@ -89,7 +70,9 @@ characters[charIndex].classList.remove("correct", "incorrect");
     mistakeTag.innerText = mistakes;
     wpmTag.innerText = wpm;
     cpmTag.innerText = charIndex - mistakes; // cpm does not count mistakes
-  } else {
+  } else 
+    
+    {
     // finished or time is over
     inpField.value = "";
     clearInterval(timer);

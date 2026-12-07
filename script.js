@@ -6,16 +6,17 @@ const timeTag = document.querySelector(".time span b");
 const mistakeTag = document.querySelector(".mistake span");
 const wpmTag = document.querySelector(".wpm span");
 const cpmTag = document.querySelector(".cpm span");
-const tryAgainBtn = document.querySelector("button");
+const startBtn = document.querySelector("#start");
+const tryAgainBtn = document.querySelector("#restart");
 const message = document.querySelector(".message");
 
 
 let timer;
 let maxTime = 60;
 let timeLeft = maxTime;
-let charIndex = 0;
+let charIndex = 0; 
 let mistakes = 0;
-let isTyping = false;
+let gameOver = true;
 
 function randomParagraph() {
   
@@ -33,9 +34,34 @@ function randomParagraph() {
 // moves the car when typed
 function moveCar(total) {
   let progress = charIndex / total;
-let maxMove = scene.offsetWidth - car.offsetWidth - 40;   // how far it can go
+  let maxMove = scene.offsetWidth - car.offsetWidth - 40;   // how far it can go
   car.style.left = (20 + progress * maxMove) + "px";
 }
+
+//start the game and restart
+function startGame() {
+  clearInterval(timer);
+  randomParagraph();
+
+  inpField.value = "";
+  inpField.disabled = false;
+  inpField.focus();
+
+  timeLeft = maxTime;
+  charIndex = 0;
+  mistakes = 0;
+  gameOver = false;
+
+  timeTag.innerText = timeLeft;
+  mistakeTag.innerText = mistakes;
+  wpmTag.innerText = 0;
+  cpmTag.innerText = 0;
+  message.innerText = "";
+  car.style.left = "20px";
+
+  timer = setInterval(initTimer, 1000);
+}
+
 
 function endGame(won) {
   gameOver = true;
@@ -49,10 +75,10 @@ function endGame(won) {
 
 
 function initTyping() {
+  if (gameOver) return;   // do nothing if game is not running
+
   const characters = typingText.querySelectorAll("span");
   const typedChar = inpField.value.split("")[charIndex];
-
-  if (charIndex < characters.length && timeLeft > 0 && !gameOver) {
 
     // this starts timer on first key press
     if (!isTyping) {
@@ -93,6 +119,7 @@ function initTyping() {
 
     moveCar(characters.length);
 
+//this is the speed cart here
     let timePassed = maxTime - timeLeft;
     let wpm = Math.round(((charIndex - mistakes) / 5 / timePassed) * 60);
 
@@ -103,41 +130,23 @@ function initTyping() {
     mistakeTag.innerText = mistakes;
     wpmTag.innerText = wpm;
     cpmTag.innerText = charIndex - mistakes; // cpm does not count mistakes
-  } else 
-    
-    {
-    // finished or time is over
-    inpField.value = "";
-    clearInterval(timer);
+  
+//if whole paragraph is done
+    if (charIndex === characters.length) {
+      endGame(true);
+    }
   }
-}
 
 function initTimer(){
   if (timeLeft > 0) {
     timeLeft--;
     timeTag.innerText = timeLeft;
-  } else {
-    clearInterval(timer);
+
+    if (timeLeft === 0) {
+    endGame(false);
   }
 }
 
-function resetGame() {
-  randomParagraph();
-  inpField.value = "";
-  clearInterval(timer);
-
-  timeLeft = maxTime;
-  charIndex = 0;
-  mistakes = 0;
-  isTyping = false;
-
-  timeTag.innerText = timeLeft;
-  mistakeTag.innerText = 0;
-  wpmTag.innerText = 0;
-  cpmTag.innerText = 0;
-  message.innerText = "";
-  car.style.left = "20px";
-}
 
 //it will send typing to the hidden input
 document.addEventListener("keydown", function () {
@@ -151,5 +160,5 @@ typingText.addEventListener("click", function () {
 
 randomParagraph();
 inpField.addEventListener("input", initTyping);
-tryAgainBtn.addEventListener("click", resetGame);
-
+tryAgainBtn.addEventListener("click", resetGame)
+};

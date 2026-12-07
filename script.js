@@ -1,4 +1,5 @@
 const scene = document.querySelector(".scene");
+const car = document.querySelector(".car");
 const typingText = document.querySelector(".typing-text p");
 const inpField = document.querySelector(".input-field");
 const timeTag = document.querySelector(".time span b");
@@ -8,7 +9,6 @@ const cpmTag = document.querySelector(".cpm span");
 const tryAgainBtn = document.querySelector("button");
 const message = document.querySelector(".message");
 
-const TRACK_LENGTH = 3000; // how far the background moves in total (px)
 
 let timer;
 let maxTime = 60;
@@ -33,8 +33,10 @@ function randomParagraph() {
 // moves the car when typed
 function moveCar(total) {
   let progress = charIndex / total;
-  scene.style.backgroundPositionX = -(progress * TRACK_LENGTH) + "px";
+let maxMove = scene.offsetWidth - car.offsetWidth - 40;   // how far it can go
+  car.style.left = (20 + progress * maxMove) + "px";
 }
+
 function endGame(won) {
   gameOver = true;
   clearInterval(timer);
@@ -134,14 +136,15 @@ function resetGame() {
   wpmTag.innerText = 0;
   cpmTag.innerText = 0;
   message.innerText = "";
-  scene.style.backgroundPositionX = "0px";
-  inpField.focus();
+  car.style.left = "20px";
 }
 
 //it will send typing to the hidden input
 document.addEventListener("keydown", function () {
   inpField.focus();
 });
+
+// click the paragraph to focus the typing box
 typingText.addEventListener("click", function () {
   inpField.focus();
 });

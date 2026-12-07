@@ -30,22 +30,21 @@ function randomParagraph() {
 
   };
 
-
+// moves the car when typed
 function moveCar(total) {
   let progress = charIndex / total;
   scene.style.backgroundPositionX = -(progress * TRACK_LENGTH) + "px";
 }
-
-function moveCar(total) {
-  let progress = charIndex / total;
-  scene.style.backgroundPositionX = -(progress * TRACK_LENGTH) + "px";
+function endGame(won) {
+  gameOver = true;
+  clearInterval(timer);
+  if (won) {
+    message.innerText = "You made it! You win!";
+  } else {
+    message.innerText = "Time's up! You lose.";
+  }
 }
 
-function newSentence() {
-  var number = Math.floor(Math.random() * sentences.length);
-  currentSentence = sentences[number];
-  sentenceBox.textContent = currentSentence;
-}
 
 function initTyping() {
   const characters = typingText.querySelectorAll("span");
@@ -58,8 +57,17 @@ function initTyping() {
       timer = setInterval(initTimer, 1000);
       isTyping = true;
     }
-
+    
+    if (typedChar == null) {
+      // user pressed Backspace
+      if (charIndex > 0) {
+        charIndex--;
+        // if the letter was wrong, take one mistake away
+        if (characters[charIndex].classList.contains("incorrect"))
+           {
+            mistakes--;
       {
+
       // check if the typed letter matches
       if (characters[charIndex].innerText == typedChar) {
         characters[charIndex].classList.add("correct");

@@ -66,7 +66,10 @@ function initTyping() {
         if (characters[charIndex].classList.contains("incorrect"))
            {
             mistakes--;
-      {
+            }
+        characters[charIndex].classList.remove("correct", "incorrect");
+      }
+    } else {
 
       // check if the typed letter matches
       if (characters[charIndex].innerText == typedChar) {
@@ -76,6 +79,17 @@ function initTyping() {
         characters[charIndex].classList.add("incorrect");
       }
       charIndex++
+    }
+
+    // move the blinking cursor to the next letter
+    characters.forEach(function (span) {
+      span.classList.remove("active");
+    });
+    if  (charIndex < characters.length) {
+      characters[charIndex].classList.add("active");
+    }
+
+    moveCar(characters.length);
 
     let timePassed = maxTime - timeLeft;
     let wpm = Math.round(((charIndex - mistakes) / 5 / timePassed) * 60);
@@ -123,6 +137,14 @@ function resetGame() {
   scene.style.backgroundPositionX = "0px";
   inpField.focus();
 }
+
+//it will send typing to the hidden input
+document.addEventListener("keydown", function () {
+  inpField.focus();
+});
+typingText.addEventListener("click", function () {
+  inpField.focus();
+});
 
 randomParagraph();
 inpField.addEventListener("input", initTyping);

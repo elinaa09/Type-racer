@@ -31,15 +31,15 @@ function randomParagraph() {
   };
 
 
-function initTyping() {
-  const characters = typingText.querySelectorAll("span");
-  const typedchar = inpField.value.split("")[charIndex];
+function moveCar(total) {
+  let progress = charIndex / total;
+  scene.style.backgroundPositionX = -(progress * TRACK_LENGTH) + "px";
+}
 
-  if (charIndex < characters.length - 1 && timeLeft > 0) {
-
-
-
-        
+function moveCar(total) {
+  let progress = charIndex / total;
+  scene.style.backgroundPositionX = -(progress * TRACK_LENGTH) + "px";
+}
 
 function newSentence() {
   var number = Math.floor(Math.random() * sentences.length);
@@ -47,9 +47,19 @@ function newSentence() {
   sentenceBox.textContent = currentSentence;
 }
 
-characters[charIndex].classList.remove("correct", "incorrect");
-      }
-    } else {
+function initTyping() {
+  const characters = typingText.querySelectorAll("span");
+  const typedChar = inpField.value.split("")[charIndex];
+
+  if (charIndex < characters.length && timeLeft > 0 && !gameOver) {
+
+    // this starts timer on first key press
+    if (!isTyping) {
+      timer = setInterval(initTimer, 1000);
+      isTyping = true;
+    }
+
+      {
       // check if the typed letter matches
       if (characters[charIndex].innerText == typedChar) {
         characters[charIndex].classList.add("correct");
@@ -57,8 +67,7 @@ characters[charIndex].classList.remove("correct", "incorrect");
         mistakes++;
         characters[charIndex].classList.add("incorrect");
       }
-      charIndex++;
-    }
+      charIndex++
 
     let timePassed = maxTime - timeLeft;
     let wpm = Math.round(((charIndex - mistakes) / 5 / timePassed) * 60);

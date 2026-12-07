@@ -52,7 +52,7 @@ function startGame() {
   mistakes = 0;
   gameOver = false;
 
-  timeTag.innerText = timeLeft;
+  timeTag.innerText = timeLeft + " sec";
   mistakeTag.innerText = mistakes;
   wpmTag.innerText = 0;
   cpmTag.innerText = 0;
@@ -66,6 +66,8 @@ function startGame() {
 function endGame(won) {
   gameOver = true;
   clearInterval(timer);
+   inpField.disabled = true;
+
   if (won) {
     message.innerText = "You made it! You win!";
   } else {
@@ -80,11 +82,7 @@ function initTyping() {
   const characters = typingText.querySelectorAll("span");
   const typedChar = inpField.value.split("")[charIndex];
 
-    // this starts timer on first key press
-    if (!isTyping) {
-      timer = setInterval(initTimer, 1000);
-      isTyping = true;
-    }
+    
     
     if (typedChar == null) {
       // user pressed Backspace
@@ -140,13 +138,13 @@ function initTyping() {
 function initTimer(){
   if (timeLeft > 0) {
     timeLeft--;
-    timeTag.innerText = timeLeft;
+    timeTag.innerText = timeLeft + " sec";
 
     if (timeLeft === 0) {
     endGame(false);
   }
 }
-
+}
 
 //it will send typing to the hidden input
 document.addEventListener("keydown", function () {
@@ -161,4 +159,4 @@ typingText.addEventListener("click", function () {
 randomParagraph();
 inpField.addEventListener("input", initTyping);
 tryAgainBtn.addEventListener("click", resetGame)
-};
+;

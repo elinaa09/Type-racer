@@ -5,6 +5,7 @@
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <title>Type racer</title>
+
         <link rel="stylesheet" href="style.css">
 
     </head>
@@ -12,30 +13,28 @@
 
 <!-- top car moving part -->
        <div class="scene">
-          <img class="car" src="car.png" alt="car">
+          <img class="car" src="car .png" alt="car">
         </div>
 
 <!-- typing part now -->
         <div class="wrapper">
           <h1>Type racer</h1>
-          <input type="text" class="input-field">
-          <div class="content-box">
-
+          
           <div class="typing-text">
             <p></p>
           </div> 
 
-           <p class="message"></p>
-        
+          <input type="text" class="input-field" placeholder="Press Start, then type here..." disabled>
+
+          <p class="message"></p>
+
           <div class="content">
           <ul class="result-details">
-
 
           <li class="time">
           <p>Time Left:</p>
           <span><b>60 sec</b></span>
           </li>
-
 
           <li class="mistake">
             <p>Mistakes:</p>
@@ -52,16 +51,17 @@
             <span>0</span>
           </li>
 
-          </ul>
+        </ul>
 
+        <div class="buttons"></div>
           <button id="start">Start</button>
           <button id="restart">Try again</button>
         </div>
-          </div>
-        </div>
+      </div>
+    </div>
 
-        <script src="paragraphs.js"></script>
-        <script src="script.js"></script>
+      <script src="paragraphs.js"></script>
+      <script src="script.js"></script>
     
     </body>
 </html>

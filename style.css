@@ -40,10 +40,24 @@ button {
   cursor: pointer;
 }
 
+
+
 #start {
-  background: var(--blue-dark);
+  background: var(--blue-light);
   color: #fff;
   border: 2px solid var(--blue-dark);
+}
+
+#start:hover {
+  background: var(--blue-light);
+  border-color: var(--blue-dark);
+}
+
+
+#restart {
+  background: transparent;
+  color: var(--blue-dark);
+  border: 2px solid var(--blue);
 }
 
 #restart {
@@ -154,8 +168,6 @@ h1{
   color: var(--blue-dark);
 }
 
-
-  
 
 /* blinking cursor */
 @keyframes blink {

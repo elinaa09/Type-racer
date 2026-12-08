@@ -43,13 +43,13 @@ button {
 
 
 #start {
-  background: var(--blue-light);
+  background: var(--blue-dark);
   color: #fff;
   border: 2px solid var(--blue-dark);
 }
 
 #start:hover {
-  background: var(--blue-light);
+  background:#5dc9f8;
   border-color: var(--blue-dark);
 }
 
@@ -60,11 +60,11 @@ button {
   border: 2px solid var(--blue);
 }
 
-#restart {
-  background: transparent;
-  color: var(--blue-dark);
-  border: 2px solid var(--blue);
+#restart:hover {
+  background: #5dc9f8;
+  border-color: var(--blue-dark);
 }
+
 
 /* typing part */
 
@@ -121,12 +121,11 @@ h1{
 
 /* letter colors */
 .typing-text span.correct {
-  color: #4caf50;
+  color: #284e29;
 }
 
 .typing-text span.incorrect {
   color: #6d1f19;
-  background: #ffc0cb;
   border-radius: 4px;
 }
 

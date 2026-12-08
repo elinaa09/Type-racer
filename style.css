@@ -12,7 +12,7 @@
   --border: #cfd9e6;
   --text: #1f2d3d;
   --muted: #8a9bb0;
-  --blue:border-bottom: 4px solid var(--blue-dark);
+  --blue: #3d6fa5;
   --blue-dark: #2c5282;
   --blue-light: #dbe8f6;
 }

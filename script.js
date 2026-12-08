@@ -158,5 +158,5 @@ typingText.addEventListener("click", function () {
 
 randomParagraph();
 inpField.addEventListener("input", initTyping);
-tryAgainBtn.addEventListener("click", resetGame)
-;
+startBtn.addEventListener("click", startGame);
+tryAgainBtn.addEventListener("click", startGame);
